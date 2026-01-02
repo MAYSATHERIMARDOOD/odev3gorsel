@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="odev3gorsel.HaberlerPage"
+             Title="Haberler">
+
+    <Grid RowDefinitions="Auto, *">
+        <ScrollView Orientation="Horizontal" Grid.Row="0" HorizontalScrollBarVisibility="Never">
+            <HorizontalStackLayout Spacing="10" Padding="10">
+                <Button Text="Manşet" Clicked="Kategori_Clicked" CommandParameter="manset" />
+                <Button Text="Son Dakika" Clicked="Kategori_Clicked" CommandParameter="sondakika" />
+                <Button Text="Gündem" Clicked="Kategori_Clicked" CommandParameter="gundem" />
+                <Button Text="Ekonomi" Clicked="Kategori_Clicked" CommandParameter="ekonomi" />
+                <Button Text="Spor" Clicked="Kategori_Clicked" CommandParameter="spor" />
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <CollectionView x:Name="HaberList" Grid.Row="1" SelectionMode="Single" SelectionChanged="Haber_Selected" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 10" Margin="0,0,0,10" Padding="10">
+                        <HorizontalStackLayout Spacing="15">
+                            <Image Source="{Binding Thumbnail}" WidthRequest="100" HeightRequest="100" Aspect="AspectFill" />
+                            <VerticalStackLayout VerticalOptions="Center" WidthRequest="200">
+                                <Label Text="{Binding Title}" FontAttributes="Bold" MaxLines="2" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding PubDate}" FontSize="Caption" TextColor="Gray" Margin="0,5,0,0" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

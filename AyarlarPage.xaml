@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="odev3gorsel.AyarlarPage"
+             Title="Ayarlar">
+
+    <VerticalStackLayout Padding="30" Spacing="20">
+        <Label Text="Uygulama Teması" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" />
+
+        <Button Text="Koyu Tema (Siyah)" Clicked="Theme_Clicked" CommandParameter="Dark" BackgroundColor="Black" TextColor="White" />
+        <Button Text="Açık Tema (Beyaz)" Clicked="Theme_Clicked" CommandParameter="Light" BackgroundColor="Gray" TextColor="Black" />
+        <Button Text="Varsayılan Tema" Clicked="Theme_Clicked" CommandParameter="Default" BackgroundColor="#512BD4" TextColor="White" />
+
+        <Label Text="Değişikliklerin etkili olması için cihaz ayarları gerekebilir." FontSize="Caption" HorizontalOptions="Center" />
+    </VerticalStackLayout>
+</ContentPage> 

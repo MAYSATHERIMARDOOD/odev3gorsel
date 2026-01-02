@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="odev3gorsel.RegisterPage"
+             Title="Kaydol">
+
+    <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+        <Frame CornerRadius="15" HasShadow="True" Padding="20">
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Kaydol" FontSize="24" HorizontalOptions="Center" FontAttributes="Bold" />
+
+                <Entry x:Name="EntUsername" Placeholder="Kullanıcı Adı" />
+                <Entry x:Name="EntEmail" Placeholder="Email" Keyboard="Email" />
+                <Entry x:Name="EntPassword" Placeholder="şifre" IsPassword="True" />
+
+                <Button Text="Kaydol" Clicked="BtnRegister_Clicked" BackgroundColor="#512BD4" TextColor="White" />
+
+                <Button Text="Zaten bir hesabm var" Clicked="BtnGoToLogin_Clicked" BackgroundColor="Transparent" TextColor="Blue" />
+            </VerticalStackLayout>
+        </Frame>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="odev3gorsel.KurlarPage"
+             Title="Güncel Kurlar">
+
+    <Grid RowDefinitions="Auto, *">
+        <VerticalStackLayout Grid.Row="0" Padding="10" BackgroundColor="#512BD4">
+            <Label Text="GüNCEL DöViZ KURLARI" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <ActivityIndicator x:Name="LoadingIndicator" Grid.Row="1" IsRunning="True" IsVisible="False" 
+                           VerticalOptions="Center" HorizontalOptions="Center" Color="#512BD4" ZIndex="1" />
+
+        <CollectionView x:Name="KurlarList" Grid.Row="1" Margin="5">
+            <CollectionView.Header>
+                <Grid Padding="10" BackgroundColor="#F0F0F0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="60" />
+                    </Grid.ColumnDefinitions>
+                    <Label Text="Tür" FontAttributes="Bold" Grid.Column="0" />
+                    <Label Text="Alış" FontAttributes="Bold" Grid.Column="1" />
+                    <Label Text="Satış" FontAttributes="Bold" Grid.Column="2" />
+                    <Label Text="Fark" FontAttributes="Bold" Grid.Column="3" />
+                </Grid>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="60" />
+                        </Grid.ColumnDefinitions>
+                        <Label Text="{Binding Isim}" VerticalOptions="Center" />
+                        <Label Text="{Binding Alis}" Grid.Column="1" VerticalOptions="Center" />
+                        <Label Text="{Binding Satis}" Grid.Column="2" VerticalOptions="Center" />
+                        <Label Text="{Binding Fark}" Grid.Column="3" VerticalOptions="Center" TextColor="Green" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

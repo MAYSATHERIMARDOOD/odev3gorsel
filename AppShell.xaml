@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="odev3gorsel.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:odev3gorsel"
+       Shell.FlyoutBehavior="Flyout">
+
+	<FlyoutItem Title="Giriş">
+		<ShellContent ContentTemplate="{DataTemplate local:MainPage}" />
+	</FlyoutItem>
+	<FlyoutItem Title="Kurlar">
+		<ShellContent ContentTemplate="{DataTemplate local:KurlarPage}" />
+	</FlyoutItem>
+	<FlyoutItem Title="Haberler">
+		<ShellContent ContentTemplate="{DataTemplate local:HaberlerPage}" />
+	</FlyoutItem>
+	<FlyoutItem Title="Hava Durumu">
+		<ShellContent ContentTemplate="{DataTemplate local:HavaDurumuPage}" />
+	</FlyoutItem>
+	<FlyoutItem Title="Yapılacaklar">
+		<ShellContent ContentTemplate="{DataTemplate local:YapilacaklarPage}" />
+	</FlyoutItem>
+	<FlyoutItem Title="Ayarlar">
+		<ShellContent ContentTemplate="{DataTemplate local:AyarlarPage}" />
+	</FlyoutItem>
+
+</Shell>
